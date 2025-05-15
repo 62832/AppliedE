@@ -20,7 +20,7 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 
 import gripe._90.appliede.AppliedE;
-import gripe._90.appliede.me.key.EMCKey;
+import gripe._90.appliede.api.EMCKey;
 
 import moze_intel.projecte.api.proxy.IEMCProxy;
 
@@ -88,16 +88,12 @@ public final class TransmutationPattern implements IPatternDetails {
 
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof TransmutationPattern pattern
-                && Objects.equals(pattern.output, output)
-                && pattern.amount == amount
-                && pattern.tier == tier
-                && pattern.job == job;
+        return obj instanceof TransmutationPattern pattern && Objects.equals(definition, pattern.definition);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(output, amount, tier, job);
+        return definition.hashCode();
     }
 
     private record Input(long amount, int tier) implements IInput {
