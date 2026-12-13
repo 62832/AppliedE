@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.WeakHashMap;
 import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
@@ -55,18 +56,37 @@ public class KnowledgeService implements IGridService, IGridServiceProvider {
     private boolean needsSync;
     private int ticksSinceLastSync;
 
-    public KnowledgeService(IGrid grid) {
-        this.grid = grid;
-        MinecraftForge.EVENT_BUS.addListener((PlayerKnowledgeChangeEvent event) -> {
-            knownItemCache = null;
-            updatePatterns();
-        });
+    // Event buses outlive grids. A per-grid capturing listener would keep
+    // the service, the grid and every other grid service reachable.
+    private static final Set<KnowledgeService> LIVE = Collections.newSetFromMap(new WeakHashMap<>());
+
+    static {
+        MinecraftForge.EVENT_BUS.addListener((PlayerKnowledgeChangeEvent event) -> invalidateAll());
         MinecraftForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> {
             if (event.getPlayer() == null) {
-                knownItemCache = null;
-                updatePatterns();
+                invalidateAll();
             }
         });
+    }
+
+    public KnowledgeService(IGrid grid) {
+        this.grid = grid;
+        synchronized (LIVE) {
+            LIVE.add(this);
+        }
+    }
+
+    private static void invalidateAll() {
+        // Invoking mod callbacks while holding the lock could re-enter grid creation.
+        List<KnowledgeService> snapshot;
+        synchronized (LIVE) {
+            snapshot = new ArrayList<>(LIVE);
+        }
+
+        for (var service : snapshot) {
+            service.knownItemCache = null;
+            service.updatePatterns();
+        }
     }
 
     @Override
