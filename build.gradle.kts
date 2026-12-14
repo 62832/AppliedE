@@ -19,6 +19,9 @@ repositories {
     mavenLocal()
     mavenCentral()
 
+    maven { url = uri("https://maven.neoforged.net/releases/") }
+    maven { url = uri("https://maven.minecraftforge.net/") }
+
     maven {
         name = "ModMaven (K4U-NL)"
         url = uri("https://modmaven.dev/")
