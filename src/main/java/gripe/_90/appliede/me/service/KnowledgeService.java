@@ -71,6 +71,7 @@ public class KnowledgeService implements IGridService, IGridServiceProvider {
 
     public KnowledgeService(IGrid grid) {
         this.grid = grid;
+
         synchronized (LIVE) {
             LIVE.add(this);
         }
@@ -79,6 +80,7 @@ public class KnowledgeService implements IGridService, IGridServiceProvider {
     private static void invalidateAll() {
         // Invoking mod callbacks while holding the lock could re-enter grid creation.
         List<KnowledgeService> snapshot;
+
         synchronized (LIVE) {
             snapshot = new ArrayList<>(LIVE);
         }
