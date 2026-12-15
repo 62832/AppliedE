@@ -189,7 +189,9 @@ public class KnowledgeService implements IGridService, IGridServiceProvider {
             }
 
             for (var item : getKnownItems()) {
-                patterns.add(new TransmutationPattern(item, 1, 0));
+                if (IEMCProxy.INSTANCE.getSellValue(item.getReadOnlyStack()) > 0) {
+                    patterns.add(new TransmutationPattern(item, 1, 0));
+                }
             }
 
             patterns.addAll(temporaryPatterns);
