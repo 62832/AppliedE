@@ -43,17 +43,17 @@ run {
                 version("minecraft", mc)
 
                 val nf = mc.substringAfter('.')
-                version("neoforge", "${nf + (if (!nf.contains('.')) ".0" else "")}.119")
+                version("neoforge", "${nf + (if (!nf.contains('.')) ".0" else "")}.268")
                 version("parchment", "2024.11.17")
 
-                library("ae2", "org.appliedenergistics", "appliedenergistics2").version("19.2.5-beta")
-                library("projecte", "curse.maven", "projecte-226410").version("6301953-api-6301954")
+                library("ae2", "org.appliedenergistics", "appliedenergistics2").version("19.2.20")
+                library("projecte", "curse.maven", "projecte-226410").version("6611984-api-6611986")
 
-                version("ae2wtlib", "19.2.3")
+                version("ae2wtlib", "19.6.1")
                 library("ae2wtlib", "de.mari_023", "ae2wtlib").versionRef("ae2wtlib")
                 library("ae2wtlibapi", "de.mari_023", "ae2wtlib_api").versionRef("ae2wtlib")
 
-                library("teampe", "curse.maven", "team-projecte-689273").version("5402805")
+                library("teampe", "curse.maven", "teamprojecte-reborn-1455359").version("8038217")
             }
         }
     }

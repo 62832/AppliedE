@@ -54,18 +54,6 @@ neoForge {
 }
 
 tasks {
-    jar {
-        exclude("cn/**")
-
-        from(rootProject.file("LICENSE")) {
-            rename { "${it}_$modId" }
-        }
-    }
-
-    withType<JavaCompile> {
-        options.encoding = "UTF-8"
-    }
-
     processResources {
         val props = mapOf("version" to version)
         inputs.properties(props)

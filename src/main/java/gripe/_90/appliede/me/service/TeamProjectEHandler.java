@@ -13,12 +13,12 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import appeng.api.features.IPlayerRegistry;
 
-import cn.leomc.teamprojecte.TPTeam;
-import cn.leomc.teamprojecte.TeamChangeEvent;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
+import top.ilov.mcmods.teamprojecte.common.TPRTeam;
+import top.ilov.mcmods.teamprojecte.event.TeamChangeEvent;
 
 final class TeamProjectEHandler {
-    private final Map<TPTeam, Supplier<IKnowledgeProvider>> providersPerTeam = new HashMap<>();
+    private final Map<TPRTeam, Supplier<IKnowledgeProvider>> providersPerTeam = new HashMap<>();
 
     private TeamProjectEHandler() {
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> clear());
@@ -26,7 +26,7 @@ final class TeamProjectEHandler {
     }
 
     private boolean notSharingEmc(Map.Entry<UUID, Supplier<IKnowledgeProvider>> entry) {
-        var team = TPTeam.getOrCreateTeam(entry.getKey());
+        var team = TPRTeam.getOrCreateTeam(entry.getKey());
         var provider = entry.getValue();
         return !team.isSharingEMC()
                 || providersPerTeam.containsValue(provider)
