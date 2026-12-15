@@ -18,7 +18,7 @@ public class AE2WTIntegration {
     public static final Item TERMINAL = new WTTItem();
 
     static {
-        var iconTexture = new Icon.Texture(AppliedE.id("textures/item/wireless_terminal_icon.png"), 16, 16);
+        var iconTexture = new Icon.Texture(AppliedE.id("textures/wtlib/guis/wireless_terminal_icon.png"), 16, 16);
         var icon = new Icon(0, 0, 16, 16, iconTexture);
         AddTerminalEvent.register(
                 event -> event.builder("transmutation", WTTMenuHost::new, WTTMenu.TYPE, (WTTItem) TERMINAL, icon)
