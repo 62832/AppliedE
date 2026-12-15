@@ -57,7 +57,7 @@ public abstract class MEInventoryUpdatePacketMixin {
                         target = "(JLappeng/api/stacks/AEKey;JJZ)Lappeng/menu/me/common/GridInventoryEntry;",
                         ordinal = 1))
         // spotless:on
-        private GridInventoryEntry includeTransmutables(GridInventoryEntry original, @Local(ordinal = 0) AEKey key) {
+        private GridInventoryEntry includeTransmutables(GridInventoryEntry original, @Local(name = "key") AEKey key) {
             ((GridInventoryEMCEntry) original)
                     .appliede$setTransmutable(key instanceof AEItemKey item && appliede$transmutables.contains(item));
             return original;
@@ -66,7 +66,7 @@ public abstract class MEInventoryUpdatePacketMixin {
         @ModifyExpressionValue(
                 method = "addChanges",
                 at = @At(value = "INVOKE", target = "Ljava/util/Set;contains(Ljava/lang/Object;)Z"))
-        private boolean excludeEMC(boolean original, @Local(ordinal = 0) AEKey key) {
+        private boolean excludeEMC(boolean original, @Local(name = "key") AEKey key) {
             return original && !(key instanceof EMCKey);
         }
     }

@@ -22,7 +22,7 @@ public abstract class MEStorageScreenMixin {
                     value = "INVOKE",
                     target = "Lappeng/menu/me/common/MEStorageMenu;isKeyVisible(Lappeng/api/stacks/AEKey;)Z"))
     // spotless:on
-    private boolean hideEmcKey(MEStorageMenu menu, AEKey what, Operation<Boolean> original) {
-        return original.call(menu, what) && (!(what instanceof EMCKey) || menu instanceof TransmutationTerminalMenu);
+    private boolean hideEmcKey(MEStorageMenu menu, AEKey key, Operation<Boolean> original) {
+        return original.call(menu, key) && (!(key instanceof EMCKey) || menu instanceof TransmutationTerminalMenu);
     }
 }

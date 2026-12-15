@@ -48,7 +48,7 @@ public abstract class CraftingTreeNodeMixin {
             IPatternDetails details,
             CraftingTreeNode node,
             Operation<CraftingTreeProcess> original,
-            @Local IGridNode gridNode) {
+            @Local(name = "gridNode") IGridNode gridNode) {
         if (details instanceof TransmutationPattern) {
             if (details.getOutputs().getFirst().what() instanceof AEItemKey item) {
                 details = new TransmutationPattern(item, appliede$requestedAmount, node.hashCode());

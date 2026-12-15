@@ -38,14 +38,15 @@ public abstract class CraftingCPULogicMixin {
             IEnergyService energyService,
             Level level,
             CallbackInfoReturnable<Integer> cir,
-            @Local Map.Entry<IPatternDetails, ?> task) {
+            @Local(name = "task") Map.Entry<IPatternDetails, ?> task) {
         appliede$removeTemporaryPattern(task.getKey());
     }
 
     @Inject(
             method = "finishJob",
             at = @At(value = "INVOKE", target = "Ljava/util/Map$Entry;getKey()Ljava/lang/Object;"))
-    private void removeOnCancel(boolean success, CallbackInfo ci, @Local Map.Entry<IPatternDetails, ?> entry) {
+    private void removeOnCancel(
+            boolean success, CallbackInfo ci, @Local(name = "entry") Map.Entry<IPatternDetails, ?> entry) {
         appliede$removeTemporaryPattern(entry.getKey());
     }
 

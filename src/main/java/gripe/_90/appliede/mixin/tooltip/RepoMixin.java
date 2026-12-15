@@ -16,8 +16,8 @@ import gripe._90.appliede.me.reporting.GridInventoryEMCEntry;
 
 @Mixin(Repo.class)
 public abstract class RepoMixin {
+    // because Java still has horrible generics
     // spotless:off
-    @SuppressWarnings("MixinExtrasOperationParameters") // because Java still has horrible generics
     @WrapOperation(
             method = "handleUpdate(Lappeng/menu/me/common/GridInventoryEntry;)V",
             slice = @Slice(
